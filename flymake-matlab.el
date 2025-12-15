@@ -55,9 +55,9 @@
   :prefix "flymake-matlab"
   :group 'flymake
   :group 'matlab
-  link '(url-link
-	 :tag "GitHub"
-	 "https://github.com/davidrconnell/flymake-matlab"))
+  :link '(url-link
+	  :tag "GitHub"
+	  "https://github.com/davidrconnell/flymake-matlab"))
 
 (defcustom flymake-matlab-max-complexity 9
   "The max McCabe complexity allowed before giving a warning.

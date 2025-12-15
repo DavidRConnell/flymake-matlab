@@ -1,0 +1,23 @@
+#+TITLE: flymake-matlab
+
+Integrate MATLAB's code analyzer's with Flymake.
+
+* Usage
+#+begin_src elisp
+  (require 'flymake-matlab)
+
+  (add-to-hook 'matlab-mode-hook #'flymake-mode)
+  (add-to-hook 'matlab-mode-hook #'flymake-matlab-setup)
+#+end_src
+
+Flymake-matlab comes with two backends, ~mlint~ and ~codeissues~.
+The ~mlint~ backend uses the standalone ~mlint~ executable allowing it to be used without dependency on a running MATLAB process.
+For the ~codeIssues~ backend, MATLAB has to be running (using ~matlab-shell~ from ~matlab-mode~) since it is a MATLAB function.
+
+After so quick comparisons, they seem to provide the same information, at least for what ~flymake~ uses.
+With exception that ~mlint~ provides McCabe code complexity.
+
+By default, ~flymake-matlab~ will select ~codeissues~ when there is a running process and ~mlint~ otherwise.
+If you would prefer not to have ~codeissues~ run in the processes you are using, you can set the ~flymake-matlab-backend~ to ~mlint~.
+
+Additionally, you can suppress check IDs by adding to the ~flymake-matlab-suppress~ list and alter the level for ~flymake-matlab-max-complexity~ to determine when to get warnings.

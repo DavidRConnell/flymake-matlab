@@ -99,8 +99,8 @@ Set `flymake-matlab-suppress' to add IDs to ignore and
 warning."
   (or (member id flymake-matlab-suppress)
       (and (string= id "CABE")
-	   (> (flymake-matlab--mccabe-level desc)
-	      flymake-matlab-max-complexity))))
+	   (<= (flymake-matlab--mccabe-level desc)
+	       flymake-matlab-max-complexity))))
 
 (defun flymake-matlab--make-diagnostic (buff line col severity desc id)
   "Make flymake-diagnostics from parts."
